@@ -38,3 +38,4 @@ Drop the jar from `build/libs/` into your server's `plugins/` folder.
 
 - Paper 1.21.1+
 - Java 21+
+- Works with Geyser
