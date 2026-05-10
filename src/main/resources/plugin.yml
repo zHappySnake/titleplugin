@@ -1,0 +1,25 @@
+name: TitlePlugin
+version: '1.0.0'
+main: dev.nullworks.titleplugin.TitlePlugin
+api-version: '1.21'
+description: Lets players set coloured title prefixes for their name in chat and tab.
+author: nullworks.dev
+load: POSTWORLD
+
+commands:
+  title:
+    description: Set or clear a coloured title prefix for your name.
+    usage: |
+      /title <color> <title>       - Set your title
+      /title clear                 - Clear your title
+      /title <player> <color> <title> - Set another player's title
+      /title <player> clear        - Clear another player's title
+    permission: title.use
+
+permissions:
+  title.use:
+    description: Allows a player to set and clear their own title.
+    default: true
+  title.others:
+    description: Allows a player to set and clear other players' titles.
+    default: op

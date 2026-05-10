@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'xyz.jpenilla.run-paper' version '2.3.1'
+}
+
+group = 'dev.nullworks'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveFileName = 'TitlePlugin-${version}.jar'
+}
+
+tasks.runServer {
+    // Downloads Paper 1.21.11 automatically on first run
+    minecraftVersion('1.21.11')
+
+    // The test server lives in run/ inside the project — add it to .gitignore
+    runDirectory = file('run')
+
+    // Pass JVM flags — these mirror the Aikar flags used in production
+    jvmArgs(
+            '-Xms512m', '-Xmx1G',
+            '-XX:+UseG1GC',
+            '-XX:+ParallelRefProcEnabled',
+            '-XX:MaxGCPauseMillis=200',
+            '-XX:+UnlockExperimentalVMOptions',
+            '-XX:+DisableExplicitGC',
+            '-Dcom.mojang.eula.agree=true'
+    )
+}
